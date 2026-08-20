@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block title %}Invoices{% endblock %}
+{% block content %}
+<section>
+  <h2>Invoices</h2>
+  {% if invoices %}
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Client</th>
+        <th>Email</th>
+        <th>Total</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for invoice in invoices %}
+      <tr>
+        <td><a href="{{ url_for('view_invoice', invoice_id=invoice['id']) }}">#{{ invoice['id'] }}</a></td>
+        <td>{{ invoice['client_name'] }}</td>
+        <td>{{ invoice['client_email'] }}</td>
+        <td>${{ '%.2f'|format(invoice['total']) }}</td>
+        <td><span class="status status-{{ invoice['status'] }}">{{ invoice['status'] }}</span></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p>No invoices yet. Click <strong>New Invoice</strong> to create your first one.</p>
+  {% endif %}
+</section>
+{% endblock %}
