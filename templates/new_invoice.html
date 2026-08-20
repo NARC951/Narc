@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block title %}New Invoice{% endblock %}
+{% block content %}
+<section>
+  <h2>Create Invoice</h2>
+  <form method="post" class="card">
+    <label>
+      Client Name
+      <input name="client_name" required />
+    </label>
+
+    <label>
+      Client Email
+      <input type="email" name="client_email" required />
+    </label>
+
+    <label>
+      Line Items (one per line):
+      <small>Format: description, quantity, rate</small>
+      <textarea name="items" rows="8" required placeholder="Logo design, 1, 500\nHosting, 12, 10"></textarea>
+    </label>
+
+    <label>
+      Notes
+      <textarea name="notes" rows="3" placeholder="Payment due in 14 days"></textarea>
+    </label>
+
+    <button class="button" type="submit">Save Invoice</button>
+  </form>
+</section>
+{% endblock %}
